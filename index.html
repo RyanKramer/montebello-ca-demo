@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City of Montebello, California — Modern Bilingual Civic Portal Prototype</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231F4A3C'/%3E%3Cpath d='M6 34L17 19L24 27L31 16L42 34H6Z' fill='%23E8A838'/%3E%3Cpath d='M12 34L22 22L30 30L35 23L42 34H12Z' fill='%23C85A17'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive WCAG 2.1/2.2 AA bilingual (English & Español) municipal website prototype for the City of Montebello, CA — RFP No. 27-03 by DynamicDuo LLC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Prototype & Accessibility Utility Bar -->
+  <div class="utility-bar" role="region" aria-label="Civic utility bar">
+    <div class="container utility-inner">
+      <div class="utility-meta">
+        <span class="badge-pill" data-i18n="utility.badge">RFP 27-03 Prototype</span>
+        <span class="utility-text" data-i18n="utility.hours">City Hall: Mon–Thu 7:30 AM – 5:30 PM · (323) 887-1200</span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="contrast-toggle" class="util-btn" aria-pressed="false" data-i18n="utility.contrast">High Contrast</button>
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" id="lang-en" class="lang-btn active" aria-pressed="true" lang="en">English</button>
+          <button type="button" id="lang-es" class="lang-btn" aria-pressed="false" lang="es">Español</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Civic Alert Banner -->
+  <div id="civic-alert" class="alert-banner" role="region" aria-label="City service alert">
+    <div class="container alert-inner">
+      <div class="alert-content">
+        <span class="alert-tag" data-i18n="alert.tag">ADVISORY</span>
+        <p data-i18n="alert.text">Street sweeping schedules adjust for the upcoming holiday week. Montebello Bus Lines operates regular weekday frequency through Dec 31.</p>
+      </div>
+      <button type="button" id="dismiss-alert" class="alert-close" aria-label="Dismiss advisory">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Primary Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="12" fill="#1F4A3C"/>
+            <path d="M6 34L17 19L24 27L31 16L42 34H6Z" fill="#E8A838"/>
+            <path d="M12 34L22 22L30 30L35 23L42 34H12Z" fill="#C85A17"/>
+            <circle cx="34" cy="13" r="4" fill="#FAF8F4"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-eyebrow" data-i18n="brand.eyebrow">CITY OF</span>
+          <span class="brand-name">MONTEBELLO</span>
+          <span class="brand-sub" data-i18n="brand.sub">Est. 1920 · Los Angeles County</span>
+        </span>
+      </a>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#transit" data-i18n="nav.transit">Bus Lines</a></li>
+          <li><a href="#business" data-i18n="nav.business">Business &amp; Permits</a></li>
+          <li><a href="#council" data-i18n="nav.council">City Council</a></li>
+          <li><a href="#parks" data-i18n="nav.parks">Parks &amp; Rec</a></li>
+          <li><button type="button" class="nav-cta" data-open-report data-i18n="nav.report">Report an Issue</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section: Southern California Civic Modernist -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="hero.kicker">WELCOME TO MONTEBELLO · BIENVENIDOS</p>
+          <h1 id="hero-heading" data-i18n="hero.title">Your City Services, Clear, Fast &amp; Accessible in Every Neighborhood.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">Serving 63,000 residents, businesses, and riders across Montebello — from Whittier and Beverly Boulevards to Grant Rea Park and Montebello Bus Lines.</p>
+
+          <!-- Instant Bilingual Civic Search -->
+          <form id="civic-search-form" class="hero-search" role="search" aria-label="Search City services">
+            <label for="civic-search-input" class="sr-only" data-i18n="search.label">Search City services, permits, bus routes, or agendas</label>
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input id="civic-search-input" type="search" autocomplete="off" placeholder="Search permits, Bus Line 10, Council agendas, parks..." data-i18n-placeholder="search.placeholder" />
+              <button type="submit" class="search-submit" data-i18n="search.button">Search</button>
+            </div>
+            <div id="search-results" class="search-results" hidden aria-live="polite"></div>
+          </form>
+
+          <div class="popular-chips" aria-label="Popular tasks">
+            <span class="chips-label" data-i18n="hero.popular">Popular:</span>
+            <button type="button" class="chip" data-quick-search="Business License" data-i18n="chip.license">Business License</button>
+            <button type="button" class="chip" data-quick-search="Line 10" data-i18n="chip.bus">Bus Line 10</button>
+            <button type="button" class="chip" data-quick-search="Building Permit" data-i18n="chip.permit">Building Permit</button>
+            <button type="button" class="chip" data-quick-search="City Council" data-i18n="chip.agenda">Council Agendas</button>
+          </div>
+        </div>
+
+        <!-- Hero Civic Snapshot Card -->
+        <aside class="hero-panel" aria-label="Live Civic Snapshot">
+          <div class="panel-header">
+            <span class="panel-dot" aria-hidden="true"></span>
+            <span data-i18n="panel.title">Montebello Today</span>
+          </div>
+          <div class="panel-stats">
+            <div class="stat-item">
+              <span class="stat-value">11 min</span>
+              <span class="stat-label" data-i18n="panel.stat1">Major Bus Lines 10 · 20 · 40</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">Dec 23</span>
+              <span class="stat-label" data-i18n="panel.stat2">Next City Council · 6:00 PM</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">WCAG 2.2</span>
+              <span class="stat-label" data-i18n="panel.stat3">Level AA · Bilingual EN / ES</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">24/7</span>
+              <span class="stat-label" data-i18n="panel.stat4">Monte B AI &amp; Online Requests</span>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn-terracotta" data-open-report data-i18n="panel.cta1">Submit Service Request</button>
+            <button type="button" class="btn-outline-light" id="open-monteb-hero" data-i18n="panel.cta2">Ask Monte B Assistant</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick Civic Services Grid -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="services.eyebrow">ONLINE SERVICES</p>
+            <h2 id="services-heading" data-i18n="services.title">How Can We Help You Today?</h2>
+          </div>
+          <p class="section-sub" data-i18n="services.sub">Direct pathways to Montebello’s most-used resident, business, and commuter services — redesigned for mobile and desktop.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon icon-terracotta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+            </div>
+            <h3 data-i18n="svc1.title">Business Licenses &amp; Renewals</h3>
+            <p data-i18n="svc1.desc">Apply for a new Montebello business license, renew annually, or check local zoning and tax requirements online.</p>
+            <a href="#business" class="card-link" data-i18n="svc1.link">Explore Business Portal &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-eucalyptus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+            </div>
+            <h3 data-i18n="svc2.title">Building Permits &amp; Inspections</h3>
+            <p data-i18n="svc2.desc">Submit residential or commercial plans, schedule next-day Building &amp; Safety inspections, and review fee schedules.</p>
+            <a href="#business" class="card-link" data-i18n="svc2.link">View Permit Guides &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M4 11h16M7 17v2M17 17v2M8 14h.01M16 14h.01"/></svg>
+            </div>
+            <h3 data-i18n="svc3.title">Montebello Bus Lines (MBL)</h3>
+            <p data-i18n="svc3.desc">Real-time route info for Major Local Lines 10, 20 &amp; 40, Neighborhood routes, and Downtown LA Express 341/342.</p>
+            <a href="#transit" class="card-link" data-i18n="svc3.link">Check Bus Routes &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-terracotta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            </div>
+            <h3 data-i18n="svc4.title">Report a Service Request</h3>
+            <p data-i18n="svc4.desc">Report potholes, streetlight outages, graffiti, illegal dumping, or park maintenance directly to Public Works.</p>
+            <button type="button" class="card-link as-btn" data-open-report data-i18n="svc4.link">Open Request Form &rarr;</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-eucalyptus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+            </div>
+            <h3 data-i18n="svc5.title">City Council Agendas &amp; Video</h3>
+            <p data-i18n="svc5.desc">Access DocAccess-verified accessible agendas, public hearing notices, minutes, and live stream links.</p>
+            <a href="#council" class="card-link" data-i18n="svc5.link">View Upcoming Meetings &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12C12 7 7 4 4 6c0 4 3 6 8 6zm0 0c0-5 5-8 8-6 0 4-3 6-8 6z"/></svg>
+            </div>
+            <h3 data-i18n="svc6.title">Parks, Aquatics &amp; Recreation</h3>
+            <p data-i18n="svc6.desc">Reserve picnic shelters at Grant Rea or Holifield Park, browse swim lessons, senior programs, and golf tee times.</p>
+            <a href="#parks" class="card-link" data-i18n="svc6.link">Discover Parks &amp; Rec &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Montebello Bus Lines Interactive Transit Hub -->
+    <section id="transit" class="section section-warm" aria-labelledby="transit-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="transit.eyebrow">MONTEBELLO BUS LINES</p>
+            <h2 id="transit-heading" data-i18n="transit.title">Transit Hub &amp; Route Quick-Finder</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter bus lines by service type">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-bus-filter="all" data-i18n="transit.all">All Lines</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bus-filter="major" data-i18n="transit.major">Major Local (10·20·40)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bus-filter="minor" data-i18n="transit.minor">Neighborhood (30–70)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bus-filter="express" data-i18n="transit.express">DTLA Express (341·342)</button>
+          </div>
+        </div>
+
+        <div id="bus-grid" class="bus-grid" aria-live="polite"></div>
+
+        <div class="transit-footer">
+          <div class="fare-strip">
+            <strong data-i18n="transit.fareTitle">TAP Card &amp; Accessible Service:</strong>
+            <span data-i18n="transit.fareText">All Montebello Bus Lines coaches are 100% ADA wheelchair accessible with real-time audio/visual stop announcements. Visit ridembl.com for live vehicle tracking.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business, Permits & Community Service Requests Split Section -->
+    <section id="business" class="section" aria-labelledby="business-heading">
+      <div class="container split-grid">
+        <div class="business-col">
+          <p class="eyebrow" data-i18n="biz.eyebrow">ECONOMIC DEVELOPMENT &amp; PERMITTING</p>
+          <h2 id="business-heading" data-i18n="biz.title">Open, Renew &amp; Build in Montebello</h2>
+          <p class="body-muted" data-i18n="biz.intro">Streamlined digital checklists for Montebello’s thriving retail, industrial, and family-owned businesses along Whittier Blvd, Beverly Blvd, and The Shops at Montebello.</p>
+
+          <div class="accordion-list">
+            <details class="civic-accordion" open>
+              <summary data-i18n="biz.q1">1. New Business License &amp; Annual Renewal</summary>
+              <p data-i18n="biz.a1">Verify commercial zoning clearance with Planning, submit your Business License application through Online Business Services, and pay securely online. Home-based businesses require a Home Occupation Permit.</p>
+            </details>
+            <details class="civic-accordion">
+              <summary data-i18n="biz.q2">2. Building Permits, ADUs &amp; Plan Check</summary>
+              <p data-i18n="biz.a2">The Building &amp; Safety Division accepts digital plan submittals for residential remodels, Accessory Dwelling Units (ADUs), solar installations, and commercial tenant improvements.</p>
+            </details>
+            <details class="civic-accordion">
+              <summary data-i18n="biz.q3">3. Doing Business with the City (PlanetBids)</summary>
+              <p data-i18n="biz.a3">All formal RFPs, construction bids, and vendor solicitations are published free of charge on the City of Montebello PlanetBids Portal (Portal 33072).</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Live Community Service Request Feed -->
+        <div class="requests-col">
+          <div class="requests-card">
+            <div class="requests-head">
+              <div>
+                <p class="eyebrow" data-i18n="req.eyebrow">MONTEBELLO CONNECT</p>
+                <h3 data-i18n="req.title">Recent Community Service Requests</h3>
+              </div>
+              <button type="button" class="btn-terracotta btn-sm" data-open-report data-i18n="req.new">+ New Request</button>
+            </div>
+            <ul id="requests-list" class="requests-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- City Council & Commissions + DocAccess Integration Showcase -->
+    <section id="council" class="section section-eucalyptus" aria-labelledby="council-heading">
+      <div class="container">
+        <div class="section-head head-light">
+          <div>
+            <p class="eyebrow eyebrow-gold" data-i18n="council.eyebrow">TRANSPARENT GOVERNANCE</p>
+            <h2 id="council-heading" data-i18n="council.title">City Council &amp; Commission Meetings</h2>
+          </div>
+          <div class="filter-tabs tabs-dark" role="tablist" aria-label="Filter meetings by governing body">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-meeting-filter="all" data-i18n="council.all">All Bodies</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-meeting-filter="council" data-i18n="council.city">City Council</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-meeting-filter="planning" data-i18n="council.planning">Planning</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-meeting-filter="commissions" data-i18n="council.commissions">Commissions</button>
+          </div>
+        </div>
+
+        <div id="meetings-grid" class="meetings-grid" aria-live="polite"></div>
+
+        <div class="docaccess-note">
+          <span class="doc-badge">DocAccess + WCAG 2.2 AA</span>
+          <p data-i18n="council.docnote">Every agenda packet pairs HTML summaries with the City’s DocAccess PDF accessibility workflow so screen-reader and mobile users can review public notices effortlessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parks, Recreation & Heritage Directory -->
+    <section id="parks" class="section" aria-labelledby="parks-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="parks.eyebrow">RECREATION &amp; COMMUNITY SERVICES</p>
+            <h2 id="parks-heading" data-i18n="parks.title">Parks, Aquatics &amp; Montebello Landmarks</h2>
+          </div>
+          <p class="section-sub" data-i18n="parks.sub">Explore neighborhood parks, family recreation facilities, and historic sites stewarded by the Recreation &amp; Community Services Department.</p>
+        </div>
+
+        <div id="parks-grid" class="parks-grid"></div>
+      </div>
+    </section>
+
+    <!-- Civic Departments & Platform Highlights Strip -->
+    <section class="section section-warm" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="arch-banner">
+          <div>
+            <p class="eyebrow" data-i18n="arch.eyebrow">BUILT FOR RFP 27-03 REQUIREMENTS</p>
+            <h2 id="arch-heading" data-i18n="arch.title">Enterprise Security, Entra ID SSO &amp; May 15, 2027 Launch Readiness</h2>
+            <p class="body-muted" data-i18n="arch.desc">Designed by DynamicDuo LLC for City Public Affairs and City IT: role-based editorial workflows, Microsoft Entra ID SSO + Duo MFA, 99.95% geo-redundant hosting SLA, Citibot (Monte B) and DocAccess integration, and 100% City data ownership.</p>
+          </div>
+          <ul class="arch-checks">
+            <li data-i18n="arch.c1">WCAG 2.1 AA &amp; 2.2 AA Verified</li>
+            <li data-i18n="arch.c2">Native Bilingual EN / ES CMS</li>
+            <li data-i18n="arch.c3">Microsoft Entra ID + Duo MFA</li>
+            <li data-i18n="arch.c4">Monte B (Citibot) &amp; DocAccess Ready</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-title">City of Montebello</div>
+        <p data-i18n="footer.addr">1600 West Beverly Boulevard<br />Montebello, CA 90640<br />Phone: (323) 887-1200</p>
+        <p class="footer-hours" data-i18n="footer.hours">City Hall Hours: Monday – Thursday, 7:30 AM – 5:30 PM</p>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.col1">Departments</h3>
+        <ul class="footer-links">
+          <li><a href="#council" data-i18n="footer.d1">City Clerk &amp; Council</a></li>
+          <li><a href="#transit" data-i18n="footer.d2">Transportation / Bus Lines</a></li>
+          <li><a href="#parks" data-i18n="footer.d3">Recreation &amp; Community Services</a></li>
+          <li><a href="#business" data-i18n="footer.d4">Planning &amp; Building Safety</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.col2">Transparency &amp; Access</h3>
+        <ul class="footer-links">
+          <li><a href="#top" data-i18n="footer.t1">Accessibility Statement (WCAG 2.2 AA)</a></li>
+          <li><a href="#council" data-i18n="footer.t2">Public Records Requests</a></li>
+          <li><a href="#business" data-i18n="footer.t3">Bids &amp; RFPs (PlanetBids 33072)</a></li>
+          <li><a href="#services" data-i18n="footer.t4">Privacy &amp; Cookie Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="footer.proto">Interactive Prototype prepared by DynamicDuo LLC for City of Montebello RFP No. 27–03 (Website Design and Hosting).</p>
+        <p>Montebello, CA · WCAG 2.1 / 2.2 AA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Monte B (Citibot Integration Preview) Launcher -->
+  <button type="button" id="monteb-launcher" class="monteb-fab" aria-expanded="false" aria-controls="monteb-drawer">
+    <span class="fab-badge" aria-hidden="true">MB</span>
+    <span data-i18n="monteb.fab">Ask Monte B</span>
+  </button>
+
+  <!-- Monte B AI Assistant Drawer -->
+  <aside id="monteb-drawer" class="monteb-drawer" role="dialog" aria-modal="false" aria-labelledby="monteb-title" hidden>
+    <div class="monteb-header">
+      <div>
+        <h2 id="monteb-title" data-i18n="monteb.title">Monte B · City Assistant</h2>
+        <p class="monteb-sub" data-i18n="monteb.sub">Citibot Integration Preview (EN / ES)</p>
+      </div>
+      <button type="button" id="monteb-close" class="icon-close" aria-label="Close Monte B assistant">&times;</button>
+    </div>
+    <div id="monteb-messages" class="monteb-messages" aria-live="polite"></div>
+    <div class="monteb-prompts" aria-label="Suggested questions">
+      <button type="button" class="prompt-pill" data-monteb-q="bus" data-i18n="monteb.q1">Bus Line 10 hours?</button>
+      <button type="button" class="prompt-pill" data-monteb-q="license" data-i18n="monteb.q2">Renew business license?</button>
+      <button type="button" class="prompt-pill" data-monteb-q="council" data-i18n="monteb.q3">Next Council meeting?</button>
+      <button type="button" class="prompt-pill" data-monteb-q="hours" data-i18n="monteb.q4">City Hall hours?</button>
+    </div>
+    <form id="monteb-form" class="monteb-form">
+      <label for="monteb-input" class="sr-only" data-i18n="monteb.inputLabel">Ask Monte B a question</label>
+      <input id="monteb-input" type="text" placeholder="Ask about bus lines, permits, parks..." data-i18n-placeholder="monteb.placeholder" />
+      <button type="submit" class="btn-terracotta btn-sm" data-i18n="monteb.send">Send</button>
+    </form>
+  </aside>
+
+  <!-- Accessible Service Request Modal -->
+  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="report-modal-title" data-i18n="modal.title">Submit a Montebello Service Request</h2>
+        <button type="button" id="close-report-modal" class="icon-close" aria-label="Close service request dialog">&times;</button>
+      </div>
+      <form id="report-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="req-category" data-i18n="modal.cat">Issue Category</label>
+          <select id="req-category" required>
+            <option value="Pothole / Street Repair" data-i18n="cat.pothole">Pothole / Street Repair</option>
+            <option value="Streetlight Outage" data-i18n="cat.light">Streetlight Outage</option>
+            <option value="Graffiti Removal" data-i18n="cat.graffiti">Graffiti Removal</option>
+            <option value="Illegal Dumping / Bulky Item" data-i18n="cat.dumping">Illegal Dumping / Bulky Item</option>
+            <option value="Park / Tree Maintenance" data-i18n="cat.park">Park / Tree Maintenance</option>
+            <option value="Bus Stop Maintenance" data-i18n="cat.bus">Bus Stop Maintenance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="req-location" data-i18n="modal.loc">Street Address or Nearest Intersection *</label>
+          <input id="req-location" type="text" required placeholder="e.g., Whittier Blvd &amp; Montebello Blvd" data-i18n-placeholder="modal.locPh" />
+        </div>
+        <div class="field">
+          <label for="req-details" data-i18n="modal.details">Description *</label>
+          <textarea id="req-details" rows="3" required placeholder="Describe the issue so Public Works can dispatch the right crew..." data-i18n-placeholder="modal.detailsPh"></textarea>
+        </div>
+        <div class="field">
+          <label for="req-email" data-i18n="modal.email">Email for Status Updates (Optional)</label>
+          <input id="req-email" type="email" placeholder="resident@example.com" />
+        </div>
+        <p id="report-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-report" class="btn-ghost" data-i18n="modal.cancel">Cancel</button>
+          <button type="submit" class="btn-terracotta" data-i18n="modal.submit">Submit Request</button>
+        </div>
+      </form>
+      <div id="report-success" class="modal-success" hidden>
+        <p class="success-badge" data-i18n="modal.okBadge">Request Logged</p>
+        <h3 id="report-ticket-num">Ticket #MB-2026-0000</h3>
+        <p data-i18n="modal.okDesc">Your request has been added to the live Montebello Connect queue on this page. In production, it routes automatically to the appropriate City department.</p>
+        <button type="button" id="done-report" class="btn-terracotta" data-i18n="modal.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
