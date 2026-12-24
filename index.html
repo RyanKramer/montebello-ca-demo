@@ -71,13 +71,12 @@
       </button>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <ul>
-          <li><a href="#services" data-i18n="nav.services">Services</a></li>
-          <li><a href="#transit" data-i18n="nav.transit">Bus Lines</a></li>
-          <li><a href="#business" data-i18n="nav.business">Business &amp; Permits</a></li>
-          <li><a href="#council" data-i18n="nav.council">City Council</a></li>
-          <li><a href="#parks" data-i18n="nav.parks">Parks &amp; Rec</a></li>
-          <li><button type="button" class="nav-cta" data-open-report data-i18n="nav.report">Report an Issue</button></li>
+        <ul role="tablist" aria-label="Montebello Civic Portal Views">
+          <li><button type="button" class="nav-tab active" role="tab" aria-selected="true" data-portal-tab="home" data-i18n="nav.home">Home</button></li>
+          <li><button type="button" class="nav-tab" role="tab" aria-selected="false" data-portal-tab="services" data-i18n="nav.services">Departments &amp; Services</button></li>
+          <li><button type="button" class="nav-tab" role="tab" aria-selected="false" data-portal-tab="council" data-i18n="nav.council">City Council &amp; Agendas</button></li>
+          <li><button type="button" class="nav-tab" role="tab" aria-selected="false" data-portal-tab="business" data-i18n="nav.business">Business &amp; Permits</button></li>
+          <li><button type="button" class="nav-tab nav-tab-311" role="tab" aria-selected="false" data-portal-tab="report311" data-i18n="nav.report311">Report a Concern / 311</button></li>
         </ul>
       </nav>
     </div>
@@ -85,7 +84,7 @@
 
   <main id="main-content">
     <!-- Hero Section: Southern California Civic Modernist -->
-    <section id="top" class="hero" aria-labelledby="hero-heading">
+    <section id="top" class="hero" data-portal-view="home" aria-labelledby="hero-heading">
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -149,7 +148,36 @@
     </section>
 
     <!-- Quick Civic Services Grid -->
-    <section id="services" class="section" aria-labelledby="services-heading">
+    
+    <!-- Home Portal Quick-Jump Strip -->
+    <section id="home-quick-hub" class="section home-hub-section" data-portal-view="home" aria-label="Civic Portal Quick Navigation">
+      <div class="container">
+        <div class="home-hub-grid">
+          <button type="button" class="hub-card" data-jump-view="services">
+            <span class="hub-kicker">10 City Departments + MBL</span>
+            <strong>Departments &amp; Bus Lines →</strong>
+            <span class="hub-desc">Directory, Public Works, Police/Fire contacts, and Montebello Bus Lines routes 10–342.</span>
+          </button>
+          <button type="button" class="hub-card" data-jump-view="council">
+            <span class="hub-kicker">Transparent Governance</span>
+            <strong>City Council &amp; Agendas →</strong>
+            <span class="hub-desc">DocAccess-verified agendas, commission schedules, and online public comment submission.</span>
+          </button>
+          <button type="button" class="hub-card" data-jump-view="business">
+            <span class="hub-kicker">Permits &amp; PlanetBids</span>
+            <strong>Business &amp; Permits →</strong>
+            <span class="hub-desc">Business licenses, ADU &amp; Building plan check, and interactive permit timeline estimator.</span>
+          </button>
+          <button type="button" class="hub-card hub-card-accent" data-jump-view="report311">
+            <span class="hub-kicker">Montebello Connect</span>
+            <strong>Report a Concern / 311 →</strong>
+            <span class="hub-desc">Submit potholes, graffiti, or streetlight issues and track neighborhood 311 tickets live.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" data-portal-view="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-head">
           <div>
@@ -218,7 +246,31 @@
     </section>
 
     <!-- Montebello Bus Lines Interactive Transit Hub -->
-    <section id="transit" class="section section-warm" aria-labelledby="transit-heading">
+    
+    <!-- Interactive Department Directory (Departments & Services View) -->
+    <section id="dept-directory-section" class="section" data-portal-view="services" aria-labelledby="dept-dir-heading">
+      <div class="container">
+        <div class="section-head-inline">
+          <div>
+            <span class="eyebrow">CITY HALL DIRECTORY · 1600 W. BEVERLY BLVD</span>
+            <h2 id="dept-dir-heading">Montebello Departments &amp; Direct Contacts</h2>
+          </div>
+          <div class="dept-controls">
+            <input type="search" id="dept-search-input" class="portal-input" placeholder="Filter departments or services..." aria-label="Filter Montebello departments" />
+            <select id="dept-cat-filter" class="portal-input" aria-label="Filter by service group">
+              <option value="all">All Service Groups</option>
+              <option value="infrastructure">Public Works &amp; Transit</option>
+              <option value="development">Planning &amp; Economic Dev</option>
+              <option value="safety">Public Safety</option>
+              <option value="community">Community &amp; Governance</option>
+            </select>
+          </div>
+        </div>
+        <div id="dept-directory-grid" class="dept-grid"></div>
+      </div>
+    </section>
+
+    <section id="transit" class="section section-warm" data-portal-view="services" aria-labelledby="transit-heading">
       <div class="container">
         <div class="section-head">
           <div>
@@ -245,7 +297,7 @@
     </section>
 
     <!-- Business, Permits & Community Service Requests Split Section -->
-    <section id="business" class="section" aria-labelledby="business-heading">
+    <section id="business" class="section" data-portal-view="business" aria-labelledby="business-heading">
       <div class="container split-grid">
         <div class="business-col">
           <p class="eyebrow" data-i18n="biz.eyebrow">ECONOMIC DEVELOPMENT &amp; PERMITTING</p>
@@ -285,7 +337,30 @@
     </section>
 
     <!-- City Council & Commissions + DocAccess Integration Showcase -->
-    <section id="council" class="section section-eucalyptus" aria-labelledby="council-heading">
+    
+    <!-- Interactive Permit & License Estimator (Business & Permits View) -->
+    <section id="permit-estimator-section" class="section section-warm" data-portal-view="business" aria-labelledby="permit-est-heading">
+      <div class="container">
+        <span class="eyebrow">INTERACTIVE PERMIT HELPER · ILLUSTRATIVE ESTIMATES</span>
+        <h2 id="permit-est-heading">Montebello Permit Timeline &amp; Checklist Estimator</h2>
+        <div class="portal-card-grid">
+          <div class="portal-card">
+            <label class="portal-label" for="permit-type-select">Select Project or License Type</label>
+            <select id="permit-type-select" class="portal-input">
+              <option value="biz-license">New Commercial Business License (Whittier / Beverly Blvd)</option>
+              <option value="adu">Residential Accessory Dwelling Unit (ADU) Plan Check</option>
+              <option value="solar">Residential Rooftop Solar / EV Charger (Express)</option>
+              <option value="ti">Commercial Tenant Improvement (Retail / Restaurant)</option>
+              <option value="event">Special Event / Park Shelter Permit</option>
+            </select>
+            <p class="portal-muted" style="margin-top:10px;">Illustrative guidance based on Montebello Building &amp; Safety and Planning workflows. Final fees verified upon formal submittal.</p>
+          </div>
+          <div class="portal-card" id="permit-est-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="council" class="section section-eucalyptus" data-portal-view="council" aria-labelledby="council-heading">
       <div class="container">
         <div class="section-head head-light">
           <div>
@@ -310,7 +385,82 @@
     </section>
 
     <!-- Parks, Recreation & Heritage Directory -->
-    <section id="parks" class="section" aria-labelledby="parks-heading">
+    
+    <!-- Public Comment & eComment Portal (City Council View) -->
+    <section id="council-ecomment-section" class="section" data-portal-view="council" aria-labelledby="ecomment-heading">
+      <div class="container">
+        <span class="eyebrow">CITY CLERK · PUBLIC PARTICIPATION</span>
+        <h2 id="ecomment-heading">Submit an Online eComment for the Next Council Agenda</h2>
+        <div class="portal-card-grid">
+          <form id="ecomment-form" class="portal-card">
+            <label class="portal-label" for="ec-item">Agenda Item</label>
+            <select id="ec-item" class="portal-input">
+              <option value="Item 6A — Whittier Blvd Streetscape &amp; Lighting">Item 6A — Whittier Blvd Streetscape &amp; Lighting</option>
+              <option value="Item 7B — Montebello Bus Lines Zero-Emission Fleet Update">Item 7B — Montebello Bus Lines Zero-Emission Fleet Update</option>
+              <option value="Item 8C — Grant Rea Park Aquatics Modernization">Item 8C — Grant Rea Park Aquatics Modernization</option>
+              <option value="Public Comment — Non-Agenda Matter">Public Comment — Non-Agenda Matter</option>
+            </select>
+            <label class="portal-label" for="ec-position" style="margin-top:10px;">Position</label>
+            <select id="ec-position" class="portal-input">
+              <option value="Support">Support</option>
+              <option value="Neutral / Question">Neutral / Question</option>
+              <option value="Oppose">Oppose</option>
+            </select>
+            <label class="portal-label" for="ec-text" style="margin-top:10px;">Comment (Illustrative Demo Submission)</label>
+            <textarea id="ec-text" class="portal-input" rows="3" placeholder="Share your comment for the City Clerk record..."></textarea>
+            <button type="submit" class="btn-terracotta" style="margin-top:12px;">Submit Demo eComment</button>
+            <div id="ec-status" class="portal-toast" role="status" aria-live="polite" hidden></div>
+          </form>
+          <div class="portal-card">
+            <h3 style="margin-top:0;">Recent eComments Queue (Illustrative Sample)</h3>
+            <ul id="ecomment-list" class="ecomment-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Report a Concern / 311 View -->
+    <section id="report311-section" class="section" data-portal-view="report311" aria-labelledby="r311-heading">
+      <div class="container">
+        <span class="eyebrow">MONTEBELLO CONNECT · 311 SERVICE PORTAL</span>
+        <h2 id="r311-heading">Report a Neighborhood Concern &amp; Track 311 Status</h2>
+        <p class="portal-muted" style="max-width:740px;margin-bottom:20px;">Submit non-emergency Public Works, Transit, or Code requests directly to the right Montebello division. Records below are <strong>illustrative sample tickets</strong> demonstrating live neighborhood status tracking.</p>
+        <div class="portal-card-grid">
+          <form id="r311-inline-form" class="portal-card">
+            <h3 style="margin-top:0;">New 311 Service Request</h3>
+            <label class="portal-label" for="r311-cat">Issue Category</label>
+            <select id="r311-cat" class="portal-input">
+              <option value="Pothole / Street Repair">Pothole / Street Repair</option>
+              <option value="Streetlight Outage">Streetlight Outage</option>
+              <option value="Graffiti Removal">Graffiti Removal</option>
+              <option value="Illegal Dumping / Bulky Item">Illegal Dumping / Bulky Item</option>
+              <option value="Park / Playground Maintenance">Park / Playground Maintenance</option>
+              <option value="Bus Stop / Shelter Issue">Bus Stop / Shelter Issue (MBL)</option>
+            </select>
+            <label class="portal-label" for="r311-loc" style="margin-top:10px;">Intersection or Street Address in Montebello</label>
+            <input type="text" id="r311-loc" class="portal-input" placeholder="e.g., Beverly Blvd &amp; Greenwood Ave" required />
+            <label class="portal-label" for="r311-desc" style="margin-top:10px;">Details</label>
+            <textarea id="r311-desc" class="portal-input" rows="3" placeholder="Briefly describe the concern so crews can dispatch faster..."></textarea>
+            <button type="submit" class="btn-terracotta" style="margin-top:12px;">Submit 311 Request</button>
+            <div id="r311-toast" class="portal-toast" role="status" aria-live="polite" hidden></div>
+          </form>
+          <div class="portal-card">
+            <div class="r311-board-head">
+              <h3 style="margin:0;">Live Montebello 311 Queue (Illustrative)</h3>
+              <select id="r311-status-filter" class="portal-input" style="width:auto;" aria-label="Filter 311 tickets by status">
+                <option value="all">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+            <ul id="r311-ticket-list" class="r311-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parks" class="section" data-portal-view="home" aria-labelledby="parks-heading">
       <div class="container">
         <div class="section-head">
           <div>
@@ -325,7 +475,7 @@
     </section>
 
     <!-- Civic Departments & Platform Highlights Strip -->
-    <section class="section section-warm" aria-labelledby="arch-heading">
+    <section class="section section-warm" data-portal-view="home" aria-labelledby="arch-heading">
       <div class="container">
         <div class="arch-banner">
           <div>

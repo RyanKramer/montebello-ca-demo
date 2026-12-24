@@ -12,10 +12,12 @@
       "brand.eyebrow": "CITY OF",
       "brand.sub": "Est. 1920 · Los Angeles County",
       "nav.menu": "Menu",
-      "nav.services": "Services",
+      "nav.home": "Home",
+      "nav.services": "Departments & Services",
+      "nav.report311": "Report a Concern / 311",
       "nav.transit": "Bus Lines",
       "nav.business": "Business & Permits",
-      "nav.council": "City Council",
+      "nav.council": "City Council & Agendas",
       "nav.parks": "Parks & Rec",
       "nav.report": "Report an Issue",
       "hero.kicker": "WELCOME TO MONTEBELLO · BIENVENIDOS",
@@ -146,10 +148,12 @@
       "brand.eyebrow": "CIUDAD DE",
       "brand.sub": "Fund. 1920 · Condado de Los Ángeles",
       "nav.menu": "Menú",
-      "nav.services": "Servicios",
+      "nav.home": "Inicio",
+      "nav.services": "Departamentos y Servicios",
+      "nav.report311": "Reportar / 311",
       "nav.transit": "Autobuses",
       "nav.business": "Negocios y Permisos",
-      "nav.council": "Concejo Municipal",
+      "nav.council": "Concejo y Agendas",
       "nav.parks": "Parques y Rec",
       "nav.report": "Reportar Problema",
       "hero.kicker": "BIENVENIDOS A MONTEBELLO · WELCOME",
@@ -724,6 +728,203 @@
       if (!mbDrawer.hidden) toggleMonteB(false);
     }
   });
+
+
+  // ==================== MULTI-VIEW CIVIC PORTAL ROUTER ====================
+  const portalTabs = Array.from(document.querySelectorAll("[data-portal-tab]"));
+  const portalSections = Array.from(document.querySelectorAll("[data-portal-view]"));
+  let activePortalView = "home";
+
+  function setPortalView(viewName, scrollTop = true) {
+    activePortalView = viewName;
+    portalSections.forEach((sec) => {
+      const views = (sec.getAttribute("data-portal-view") || "").split(/s+/);
+      sec.hidden = !views.includes(viewName);
+    });
+    portalTabs.forEach((tab) => {
+      const isMatch = tab.getAttribute("data-portal-tab") === viewName;
+      tab.classList.toggle("active", isMatch);
+      tab.setAttribute("aria-selected", String(isMatch));
+    });
+    // Close mobile menu if open
+    const navEl = document.getElementById("primary-nav");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    if (navEl && navEl.classList.contains("open")) {
+      navEl.classList.remove("open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  portalTabs.forEach((tab) => {
+    tab.addEventListener("click", () => setPortalView(tab.getAttribute("data-portal-tab")));
+  });
+
+  document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+    btn.addEventListener("click", () => setPortalView(btn.getAttribute("data-jump-view")));
+  });
+
+  // Intercept internal anchor links (#services, #transit, #business, #council, #parks) so they switch views cleanly
+  const ANCHOR_TO_VIEW = {
+    "#services": "services",
+    "#transit": "services",
+    "#business": "business",
+    "#council": "council",
+    "#parks": "home",
+    "#top": "home"
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (ANCHOR_TO_VIEW[href]) {
+      e.preventDefault();
+      setPortalView(ANCHOR_TO_VIEW[href], false);
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // ==================== DEPARTMENT DIRECTORY ====================
+  const MB_DEPARTMENTS = [
+    { name: "Public Works & Engineering", group: "infrastructure", phone: "(323) 887-1460", hours: "Mon–Thu 7:30 AM–5:30 PM", desc: "Streets, sidewalks, graffiti abatement, sewer maintenance, and capital projects." },
+    { name: "Montebello Bus Lines (MBL)", group: "infrastructure", phone: "(323) 558-1625", hours: "Daily Transit Operations", desc: "Major Local Lines 10, 20, 40, Neighborhood routes, Dial-A-Taxi, and DTLA Express." },
+    { name: "Planning & Community Development", group: "development", phone: "(323) 887-1477", hours: "Mon–Thu 7:30 AM–5:30 PM", desc: "Zoning clearances, ADU guidelines, General Plan, and Housing Element programs." },
+    { name: "Building & Safety Division", group: "development", phone: "(323) 887-1490", hours: "Mon–Thu 7:30 AM–4:30 PM", desc: "Digital plan check, building permits, solar express permits, and field inspections." },
+    { name: "Montebello Police Department", group: "safety", phone: "(323) 887-1313 (Non-Emerg)", hours: "24/7 Operations", desc: "Patrol, traffic safety, community policing, and neighborhood watch partnerships." },
+    { name: "Montebello Fire Department", group: "safety", phone: "(323) 887-4510 (Admin)", hours: "24/7 Emergency Response", desc: "Fire suppression, paramedic response, fire prevention inspections, and CERT." },
+    { name: "Parks & Recreation Services", group: "community", phone: "(323) 887-4540", hours: "Mon–Fri 8:00 AM–5:00 PM", desc: "Grant Rea Park, Holifield Park, Aquatics Center, senior center, and youth sports." },
+    { name: "Office of the City Clerk", group: "community", phone: "(323) 887-1415", hours: "Mon–Thu 7:30 AM–5:30 PM", desc: "City Council agendas, public records (CPRA), municipal elections, and eComments." }
+  ];
+
+  function renderDepartments() {
+    const grid = document.getElementById("dept-directory-grid");
+    if (!grid) return;
+    const q = (document.getElementById("dept-search-input")?.value || "").trim().toLowerCase();
+    const grp = document.getElementById("dept-cat-filter")?.value || "all";
+    const items = MB_DEPARTMENTS.filter((d) => {
+      if (grp !== "all" && d.group !== grp) return false;
+      if (q && !(d.name + " " + d.desc).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    grid.innerHTML = items.map((d) => `
+      <article class="dept-card">
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="dept-meta"><span>☎ ${d.phone}</span><span>🕒 ${d.hours}</span></div>
+      </article>
+    `).join("") || '<p class="portal-muted">No Montebello departments match your filter.</p>';
+  }
+  document.getElementById("dept-search-input")?.addEventListener("input", renderDepartments);
+  document.getElementById("dept-cat-filter")?.addEventListener("change", renderDepartments);
+
+  // ==================== PERMIT ESTIMATOR ====================
+  const PERMIT_GUIDES = {
+    "biz-license": { title: "New Commercial Business License", timeline: "5–10 business days (after Zoning Clearance)", fee: "$125–$350 illustrative base + gross receipts schedule", steps: ["Confirm commercial zoning clearance with Planning", "Submit Online Business License application & Seller's Permit", "Schedule Fire Prevention & Building occupancy check if applicable"] },
+    "adu": { title: "Residential ADU Plan Check", timeline: "30–60 days statutory state review", fee: "Plan check + building valuation fee (impact fees exempt <750 sq ft)", steps: ["Submit site plan, floor plan & Title 24 energy packet digitally", "First-round Building & Planning comments returned within 30 days", "Pull permit online and schedule foundation/framing inspections"] },
+    "solar": { title: "Residential Solar / EV Charger (Express)", timeline: "1–3 business days (automated SolarAPP+ / Express)", fee: "Capped residential solar permit fee (~$250–$450 illustrative)", steps: ["Upload single-line electrical diagram & panel specs", "Receive same-week digital permit issuance", "Book next-day final inspection via Building & Safety"] },
+    "ti": { title: "Commercial Tenant Improvement (TI)", timeline: "15–25 business days first plan check", fee: "Based on project valuation + LA County Health if food service", steps: ["Submit architectural, MEP & ADA path-of-travel drawings", "Coordinate Montebello Fire & LA County Environmental Health (if restaurant)", "Complete final occupancy sign-off before opening"] },
+    "event": { title: "Special Event / Park Shelter Permit", timeline: "14–30 days prior to event date", fee: "$75–$250 illustrative depending on park shelter & attendance", steps: ["Check Grant Rea or Holifield Park shelter availability", "Submit event site map & Certificate of Insurance", "Receive Parks & Rec approval packet"] }
+  };
+
+  function renderPermitGuide() {
+    const out = document.getElementById("permit-est-output");
+    const sel = document.getElementById("permit-type-select");
+    if (!out || !sel) return;
+    const g = PERMIT_GUIDES[sel.value] || PERMIT_GUIDES["biz-license"];
+    out.innerHTML = `
+      <h3 style="margin-top:0;">${g.title}</h3>
+      <div class="permit-pills">
+        <span class="portal-pill">⏱ Est. Review: ${g.timeline}</span>
+        <span class="portal-pill">💵 ${g.fee}</span>
+      </div>
+      <ol class="permit-steps">${g.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+    `;
+  }
+  document.getElementById("permit-type-select")?.addEventListener("change", renderPermitGuide);
+
+  // ==================== COUNCIL eCOMMENT ====================
+  const eComments = [
+    { item: "Item 6A — Whittier Blvd Streetscape & Lighting", position: "Support", text: "Improved LED pedestrian lighting near Whittier & Montebello Blvd will help evening shoppers and MBL riders.", time: "Dec 22, 2026" },
+    { item: "Item 7B — Montebello Bus Lines Zero-Emission Fleet Update", position: "Support", text: "Looking forward to quieter zero-emission coaches on Line 10 along Beverly Blvd.", time: "Dec 23, 2026" }
+  ];
+  function renderEComments() {
+    const ul = document.getElementById("ecomment-list");
+    if (!ul) return;
+    ul.innerHTML = eComments.map((c) => `
+      <li>
+        <div class="ec-meta"><strong>${c.item}</strong> · <span class="portal-pill">${c.position}</span> · ${c.time}</div>
+        <div>${c.text}</div>
+      </li>
+    `).join("");
+  }
+  document.getElementById("ecomment-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const item = document.getElementById("ec-item")?.value || "";
+    const position = document.getElementById("ec-position")?.value || "Support";
+    const textEl = document.getElementById("ec-text");
+    const text = (textEl?.value || "").trim();
+    if (!text) return;
+    eComments.unshift({ item, position, text, time: "Just now (Demo)" });
+    textEl.value = "";
+    renderEComments();
+    const st = document.getElementById("ec-status");
+    if (st) { st.textContent = "Illustrative eComment added to City Clerk preview queue."; st.hidden = false; }
+  });
+
+  // ==================== DEDICATED 311 BOARD ====================
+  let r311Seq = 1844;
+  const r311Tickets = [
+    { id: "MB-311-1843", cat: "Streetlight Outage", loc: "Beverly Blvd & Greenwood Ave", status: "Dispatched", date: "Dec 23, 2026", desc: "Two mid-block streetlights out near MBL eastbound stop." },
+    { id: "MB-311-1842", cat: "Pothole / Street Repair", loc: "Whittier Blvd near 6th St", status: "Open", date: "Dec 22, 2026", desc: "Curb-lane pothole reported by morning commuters." },
+    { id: "MB-311-1841", cat: "Park / Playground Maintenance", loc: "Grant Rea Park — East Shelter", status: "Resolved", date: "Dec 20, 2026", desc: "Drinking fountain valve replaced by Parks crew." }
+  ];
+  function render311Board() {
+    const ul = document.getElementById("r311-ticket-list");
+    if (!ul) return;
+    const f = document.getElementById("r311-status-filter")?.value || "all";
+    const visible = f === "all" ? r311Tickets : r311Tickets.filter((t) => t.status === f);
+    ul.innerHTML = visible.map((t) => `
+      <li class="r311-item">
+        <div class="r311-item-top">
+          <strong>${t.id} · ${t.cat}</strong>
+          <span class="r311-status r311-${t.status.toLowerCase()}">${t.status}</span>
+        </div>
+        <div class="portal-muted">📍 ${t.loc} · ${t.date}</div>
+        <div>${t.desc}</div>
+      </li>
+    `).join("");
+  }
+  document.getElementById("r311-status-filter")?.addEventListener("change", render311Board);
+  document.getElementById("r311-inline-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cat = document.getElementById("r311-cat")?.value || "Pothole / Street Repair";
+    const locEl = document.getElementById("r311-loc");
+    const descEl = document.getElementById("r311-desc");
+    const loc = (locEl?.value || "").trim();
+    if (!loc) return;
+    r311Seq += 1;
+    const id = "MB-311-" + r311Seq;
+    r311Tickets.unshift({
+      id,
+      cat,
+      loc,
+      status: "Open",
+      date: "Just now (Dec 23, 2026)",
+      desc: (descEl?.value || "").trim() || "Submitted via Montebello 311 online portal."
+    });
+    locEl.value = "";
+    if (descEl) descEl.value = "";
+    render311Board();
+    const toast = document.getElementById("r311-toast");
+    if (toast) { toast.textContent = `Ticket ${id} logged in Montebello 311 queue (Illustrative Demo).`; toast.hidden = false; }
+  });
+
+  renderDepartments();
+  renderPermitGuide();
+  renderEComments();
+  render311Board();
+  setPortalView("home", false);
 
   // Initial render
   applyLanguage("en");
