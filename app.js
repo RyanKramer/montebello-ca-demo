@@ -562,9 +562,27 @@
 
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const primaryNav = document.getElementById("primary-nav");
+  const fabEl = document.getElementById("monteb-launcher");
+  const setMenuLabel = (open) => {
+    if (fabEl && window.matchMedia("(max-width: 960px)").matches) fabEl.style.visibility = open ? "hidden" : "";
+    const label = mobileBtn.querySelector("[data-i18n='nav.menu']");
+    const es = document.documentElement.lang === "es";
+    if (label) label.textContent = open ? (es ? "Cerrar" : "Close") : (es ? "Menú" : "Menu");
+    mobileBtn.classList.toggle("is-open", open);
+  };
   mobileBtn.addEventListener("click", () => {
     const open = primaryNav.classList.toggle("open");
     mobileBtn.setAttribute("aria-expanded", String(open));
+    setMenuLabel(open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && primaryNav.classList.contains("open")) {
+      primaryNav.classList.remove("open");
+      mobileBtn.setAttribute("aria-expanded", "false");
+      setMenuLabel(false);
+      if (fabEl) fabEl.style.visibility = "";
+      mobileBtn.focus();
+    }
   });
   primaryNav.querySelectorAll("a").forEach((a) => {
     a.addEventListener("click", () => {
@@ -744,14 +762,22 @@
     portalTabs.forEach((tab) => {
       const isMatch = tab.getAttribute("data-portal-tab") === viewName;
       tab.classList.toggle("active", isMatch);
-      tab.setAttribute("aria-selected", String(isMatch));
+      if (isMatch) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
     });
     // Close mobile menu if open
     const navEl = document.getElementById("primary-nav");
     const menuBtn = document.getElementById("mobile-menu-btn");
     if (navEl && navEl.classList.contains("open")) {
       navEl.classList.remove("open");
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      if (menuBtn) {
+        menuBtn.setAttribute("aria-expanded", "false");
+        const lbl = menuBtn.querySelector("[data-i18n='nav.menu']");
+        if (lbl) lbl.textContent = document.documentElement.lang === "es" ? "Menú" : "Menu";
+        menuBtn.classList.remove("is-open");
+      }
+      const fab = document.getElementById("monteb-launcher");
+      if (fab) fab.style.visibility = "";
     }
     if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
   }
