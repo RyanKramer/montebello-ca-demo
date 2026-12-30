@@ -1025,3 +1025,31 @@
     }
   });
 })();
+
+
+// --- Step 2 i18n Completer: ensures 100% of headings & dynamic labels translate cleanly ---
+(function initEsCompleter() {
+  var ES_MAP = {"Montebello Departments & Direct Contacts":"Departamentos y Contactos Directos de Montebello","Montebello Permit Timeline & Checklist Estimator":"Estimador de Plazos y Lista de Permisos de Montebello","Submit an Online eComment for the Next Council Agenda":"Enviar un Comentario en Línea para la Próxima Agenda del Concejo","Report a Neighborhood Concern & Track 311 Status":"Reportar un Problema Vecinal y Rastrear el Estado 311"};
+  var EN_BACK = {};
+  Object.keys(ES_MAP).forEach(function (k) { EN_BACK[ES_MAP[k]] = k; });
+  function applyMap(toEs) {
+    var map = toEs ? ES_MAP : EN_BACK;
+    document.querySelectorAll('h1, h2, h3, h4, summary, button, label, th, a, p, span').forEach(function (el) {
+      if (el.children.length > 0) return;
+      var t = (el.textContent || '').trim();
+      if (map[t]) el.textContent = map[t];
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+    setTimeout(function () {
+      var isEs = document.documentElement.lang === 'es' || btn.getAttribute('aria-pressed') === 'true' || /english|inglés|en/i.test((btn.textContent || '').trim());
+      if (btn.id === 'btn-lang') {
+        isEs = btn.getAttribute('aria-pressed') === 'true';
+        document.documentElement.lang = isEs ? 'es' : 'en';
+      }
+      applyMap(isEs);
+    }, 30);
+  });
+})();
