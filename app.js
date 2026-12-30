@@ -22,7 +22,7 @@
       "nav.report": "Report an Issue",
       "hero.kicker": "WELCOME TO MONTEBELLO · BIENVENIDOS",
       "hero.title": "Your City Services, Clear, Fast & Accessible in Every Neighborhood.",
-      "hero.lead": "Serving 63,000 residents, businesses, and riders across Montebello — from Whittier and Beverly Boulevards to Grant Rea Park and Montebello Bus Lines.",
+      "hero.lead": "Serving 60,000+ residents, businesses, and riders across Montebello — from Whittier and Beverly Boulevards to Grant Rea Park and Montebello Bus Lines.",
       "search.label": "Search City services, permits, bus routes, or agendas",
       "search.placeholder": "Search permits, Bus Line 10, Council agendas, parks...",
       "search.button": "Search",
@@ -158,7 +158,7 @@
       "nav.report": "Reportar Problema",
       "hero.kicker": "BIENVENIDOS A MONTEBELLO · WELCOME",
       "hero.title": "Servicios Municipales Claros, Rápidos y Accesibles en Cada Vecindario.",
-      "hero.lead": "Sirviendo a 63,000 residentes, negocios y pasajeros en todo Montebello — desde Whittier y Beverly Blvd hasta Grant Rea Park y Montebello Bus Lines.",
+      "hero.lead": "Sirviendo a 60,000+ residentes, negocios y pasajeros en todo Montebello — desde Whittier y Beverly Blvd hasta Grant Rea Park y Montebello Bus Lines.",
       "search.label": "Buscar servicios municipales, permisos, rutas de autobús o agendas",
       "search.placeholder": "Buscar permisos, Línea 10, agendas del Concejo, parques...",
       "search.button": "Buscar",
@@ -954,4 +954,74 @@
 
   // Initial render
   applyLanguage("en");
+})();
+
+
+// --- Quality-bar polish: keyboard tabs, accessible bilingual form errors, dialog focus trap ---
+(function initMontebelloPolish() {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"] [role="tab"]'));
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.click(); next.focus(); }
+    });
+  });
+
+  document.querySelectorAll('form').forEach(function (form) {
+    if (form.querySelector('[required]')) {
+      form.setAttribute('novalidate', '');
+      var sum = document.createElement('div');
+      sum.className = 'form-error-summary';
+      sum.setAttribute('role', 'alert');
+      sum.setAttribute('tabindex', '-1');
+      sum.hidden = true;
+      form.insertBefore(sum, form.firstChild);
+      form.addEventListener('submit', function (e) {
+        var isEs = document.documentElement.lang === 'es';
+        var req = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+        var errs = [];
+        form.querySelectorAll('.field-error-msg').forEach(function (el) { el.remove(); });
+        req.forEach(function (field) {
+          field.removeAttribute('aria-invalid');
+          var val = (field.value || '').trim();
+          var invalid = !val || (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+          if (invalid) {
+            field.setAttribute('aria-invalid', 'true');
+            var errId = (field.id || 'f') + '-err';
+            var lbl = field.id ? form.querySelector('label[for="' + field.id + '"]') : null;
+            var name = lbl ? lbl.textContent.replace(/\*/g, '').trim() : (field.name || (isEs ? 'Este campo' : 'This field'));
+            var msg = isEs ? (name + ' es obligatorio.') : (name + ' is required.');
+            var sp = document.createElement('span');
+            sp.id = errId; sp.className = 'field-error-msg'; sp.textContent = msg;
+            field.setAttribute('aria-describedby', errId);
+            field.insertAdjacentElement('afterend', sp);
+            errs.push({ id: field.id, msg: msg });
+          }
+        });
+        if (errs.length) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          var head = isEs ? ('Por favor complete ' + errs.length + ' campo(s) obligatorio(s):') : ('Please fix ' + errs.length + ' required field(s):');
+          sum.innerHTML = '<strong>' + head + '</strong><ul>' + errs.map(function (er) { return '<li><a href="#' + er.id + '">' + er.msg + '</a></li>'; }).join('') + '</ul>';
+          sum.hidden = false; sum.focus();
+        } else { sum.hidden = true; sum.innerHTML = ''; }
+      }, true);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var dlg = document.querySelector('[role="dialog"]:not([hidden])');
+    if (!dlg || getComputedStyle(dlg).display === 'none') return;
+    if (e.key === 'Tab') {
+      var focusables = Array.prototype.slice.call(dlg.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return el.offsetParent !== null; });
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
